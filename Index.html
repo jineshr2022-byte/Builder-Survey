@@ -3,923 +3,865 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Developer Financing Survey — Rank Group</title>
+<title>Developer Intelligence Quiz — Rank Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+
 <style>
-  /* ── RESET & BASE ─────────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#9B6D22;--gold-light:#C8922E;--gold-pale:#F5ECD4;--gold-text:#7A5118;
+  --ink:#1A0F02;--ink-soft:#2E1E06;--cream:#FBF7F0;--cream-dark:#F3EDE0;
+  --text-1:#1A0F02;--text-2:#6B5535;--text-3:#9B8060;--text-4:#C4AD8A;
+  --border-1:#DDD0B8;--border-2:#EAE0CE;--border-3:#F2EBD9;
+  --shadow-lg:0 12px 40px rgba(26,15,2,.13);
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:20px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-1);
+  min-height:100vh;display:flex;align-items:flex-start;justify-content:center;
+  padding:2rem 1rem 4rem;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+#shell{width:100%;max-width:680px;position:relative;z-index:1}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:0 0 1.75rem}
+.wordmark{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--gold);letter-spacing:.04em;text-decoration:none}
+.wordmark span{color:var(--text-3);font-weight:400;font-size:13px;margin-left:8px;letter-spacing:.02em}
+.card{background:#FFFDF8;border:.5px solid var(--border-2);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden}
+.screen{display:none}
+.screen.active{display:block;animation:fu .42s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-  :root {
-    --ink:       #0f0f1a;
-    --ink-2:     #4a4a6a;
-    --ink-3:     #8888aa;
-    --surface:   #ffffff;
-    --surface-2: #f7f7fb;
-    --surface-3: #efeffa;
-    --accent:    #2d2d7a;
-    --accent-2:  #4f46e5;
-    --accent-light: #ede9fe;
-    --gold:      #c9a84c;
-    --border:    rgba(0,0,20,0.10);
-    --border-2:  rgba(0,0,20,0.18);
-    --radius:    12px;
-    --radius-sm: 7px;
-    --shadow:    0 2px 20px rgba(45,45,122,0.08);
-  }
+/* SVG icon helper */
+.ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ico svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
-  html { scroll-behavior: smooth; }
+/* INTRO */
+.intro-inner{padding:3rem 2.5rem 2.5rem}
+.intro-eyebrow{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:10px}
+.intro-eyebrow::after{content:'';flex:1;height:.5px;background:var(--border-2)}
+.intro-headline{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--text-1);line-height:1.15;margin-bottom:1.1rem}
+.intro-headline em{color:var(--gold);font-style:italic}
+.intro-body{font-size:14px;color:var(--text-2);line-height:1.75;margin-bottom:2.25rem;max-width:480px}
+.intro-meta{display:flex;flex-wrap:wrap;gap:1.25rem;margin-bottom:2.5rem}
+.meta-pill{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-3)}
+.meta-pill .ico{font-size:15px;color:var(--gold)}
+.btn-start{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--gold-pale);border:none;border-radius:var(--r-sm);padding:14px 36px;font-family:'DM Sans',sans-serif;font-size:14.5px;font-weight:500;letter-spacing:.03em;cursor:pointer;transition:background .2s,transform .15s;box-shadow:0 2px 12px rgba(26,15,2,.18)}
+.btn-start:hover{background:var(--ink-soft)}.btn-start:active{transform:scale(.97)}
+.btn-start .ico{font-size:16px;color:var(--gold-pale)}
+.intro-rule{height:.5px;background:var(--border-2);margin:2.5rem 0}
+.intro-note{font-size:12px;color:var(--text-4);line-height:1.65;font-style:italic}
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--surface-2);
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 0 0 80px;
-  }
+/* CHROME */
+.q-chrome{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2.5rem 0;margin-bottom:1.25rem}
+.chrome-brand{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-4);font-weight:400}
+.chrome-right{display:flex;align-items:center;gap:10px}
+.step-label{font-size:12px;color:var(--text-3)}
+.step-dots{display:flex;gap:3px}
+.dot{width:20px;height:2px;border-radius:2px;background:var(--border-2);transition:background .35s}
+.dot.done{background:var(--gold)}.dot.active{background:var(--gold);opacity:.45}
+.progress-strip{height:1px;background:var(--border-3);margin:1rem 2.5rem 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-text),var(--gold-light));border-radius:1px;transition:width .55s ease}
 
-  /* ── HEADER ───────────────────────────────────── */
-  .site-header {
-    background: var(--accent);
-    padding: 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-  .header-inner {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 18px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 18px;
-    color: #fff;
-    letter-spacing: -0.02em;
-  }
-  .logo span { color: var(--gold); }
-  .header-tag {
-    font-size: 11px;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+/* QUESTION */
+.q-body{padding:2rem 2.5rem 1.5rem}
+.q-eyebrow{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--text-1);line-height:1.3;margin-bottom:.45rem}
+.q-sub{font-size:12.5px;color:var(--text-3);margin-bottom:1.75rem;line-height:1.55;font-style:italic}
 
-  /* ── PROGRESS ─────────────────────────────────── */
-  .progress-bar-wrap {
-    background: rgba(255,255,255,0.12);
-    height: 3px;
-    width: 100%;
-  }
-  .progress-bar {
-    height: 3px;
-    background: var(--gold);
-    transition: width 0.4s ease;
-    width: 0%;
-  }
+/* NAV */
+.nav-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem 1.75rem;border-top:.5px solid var(--border-3);margin-top:.5rem}
+.btn-back{display:flex;align-items:center;gap:6px;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-3);cursor:pointer;padding:8px 0;transition:color .2s}
+.btn-back:hover{color:var(--text-1)}.btn-back .ico{font-size:15px}
+.btn-next{display:flex;align-items:center;gap:7px;background:var(--ink);color:var(--gold-pale);border:none;border-radius:var(--r-sm);padding:11px 28px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;transition:opacity .2s,transform .1s;letter-spacing:.02em}
+.btn-next:disabled{opacity:.25;cursor:not-allowed}.btn-next:not(:disabled):hover{opacity:.85}.btn-next:not(:disabled):active{transform:scale(.97)}
+.btn-next .ico{font-size:15px;color:var(--gold-pale)}.btn-next.finish{background:var(--gold);color:#fff}
+.btn-next.finish .ico{color:#fff}
 
-  /* ── FORM CONTAINER ───────────────────────────── */
-  .form-outer {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 16px;
-  }
+/* OPTIONS */
+.opt-stack{display:flex;flex-direction:column;gap:9px}
+.opt-card{display:flex;align-items:flex-start;gap:12px;padding:.9rem 1.1rem;border:.5px solid var(--border-2);border-radius:var(--r-md);background:#FFFDF8;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .15s,transform .1s}
+.opt-card:hover{border-color:var(--gold-light);background:var(--cream-dark)}.opt-card.sel{border:1.5px solid var(--gold);background:var(--cream-dark)}.opt-card:active{transform:scale(.985)}
+.opt-ico-wrap{flex-shrink:0;margin-top:1px;font-size:17px;color:var(--text-4);transition:color .2s}.opt-card.sel .opt-ico-wrap{color:var(--gold)}
+.opt-main{font-size:13.5px;font-weight:500;color:var(--text-1);margin-bottom:2px;line-height:1.3}
+.opt-hint{font-size:11.5px;color:var(--text-3);line-height:1.45}
+.other-expand{margin-top:8px;display:none}.other-expand.open{display:block}
+.other-input{width:100%;border:none;border-bottom:.5px solid var(--border-1);background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-1);padding:5px 0;outline:none;transition:border-color .2s}
+.other-input:focus{border-bottom-color:var(--gold)}.other-input::placeholder{color:var(--text-4);font-style:italic}
 
-  /* ── HERO CARD ─────────────────────────────────── */
-  .hero-card {
-    background: var(--accent);
-    border-radius: 0 0 var(--radius) var(--radius);
-    padding: 40px 36px 36px;
-    margin-bottom: 28px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-card::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.04);
-    pointer-events: none;
-  }
-  .hero-card::after {
-    content: '';
-    position: absolute;
-    bottom: -60px; left: -20px;
-    width: 260px; height: 260px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.03);
-    pointer-events: none;
-  }
-  .hero-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 12px;
-  }
-  .hero-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 30px;
-    color: #fff;
-    line-height: 1.2;
-    margin-bottom: 14px;
-    letter-spacing: -0.02em;
-  }
-  .hero-title em { color: var(--gold); font-style: italic; }
-  .hero-desc {
-    font-size: 14px;
-    color: rgba(255,255,255,0.65);
-    line-height: 1.7;
-    max-width: 480px;
-    margin-bottom: 24px;
-  }
-  .hero-meta {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .meta-pill {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: rgba(255,255,255,0.55);
-  }
-  .meta-pill svg { opacity: 0.7; }
+/* FC */
+.fc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc-card{border:.5px solid var(--border-2);border-radius:var(--r-lg);padding:1.25rem 1.1rem;cursor:pointer;text-align:center;background:#FFFDF8;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .15s,transform .1s}
+.fc-card:hover{border-color:var(--gold-light);background:var(--cream-dark)}.fc-card.sel{border:1.5px solid var(--gold);background:var(--cream-dark)}.fc-card:active{transform:scale(.975)}
+.fc-ico-wrap{display:flex;justify-content:center;margin-bottom:10px;font-size:24px;color:var(--text-4);transition:color .2s}.fc-card.sel .fc-ico-wrap{color:var(--gold)}
+.fc-title{font-size:13px;font-weight:500;color:var(--text-1);margin-bottom:4px;line-height:1.25}
+.fc-desc{font-size:11px;color:var(--text-3);line-height:1.4}
 
-  /* ── SECTION LABEL ────────────────────────────── */
-  .section-label {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin: 32px 0 12px;
-    padding-left: 2px;
-  }
+/* SCENARIO */
+.scn-stack{display:flex;flex-direction:column;gap:10px}
+.scn-card{display:flex;gap:12px;align-items:flex-start;padding:.95rem 1.1rem;border:.5px solid var(--border-2);border-radius:var(--r-md);background:#FFFDF8;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .15s}
+.scn-card:hover{border-color:var(--gold-light);background:var(--cream-dark)}.scn-card.sel{border:1.5px solid var(--gold);background:var(--cream-dark)}
+.scn-dot{width:7px;height:7px;border-radius:50%;background:var(--border-1);margin-top:6px;flex-shrink:0;transition:background .2s}.scn-card.sel .scn-dot{background:var(--gold)}
+.scn-h{font-size:13.5px;font-weight:500;color:var(--text-1);margin-bottom:3px;line-height:1.3}
+.scn-b{font-size:12px;color:var(--text-3);line-height:1.5}
 
-  /* ── QUESTION CARD ────────────────────────────── */
-  .q-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 24px 20px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-    transition: border-color 0.2s;
-  }
-  .q-card:focus-within { border-color: var(--accent-2); }
-  .q-num {
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 6px;
-  }
-  .q-num .req { color: #e24b4a; }
-  .q-title {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.45;
-    margin-bottom: 4px;
-  }
-  .q-hint {
-    font-size: 12px;
-    color: var(--ink-3);
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
+/* RANKING */
+.rank-list{display:flex;flex-direction:column;gap:9px}
+.rank-item{display:flex;align-items:center;gap:11px;padding:.75rem 1rem;border:.5px solid var(--border-2);border-radius:var(--r-md);background:#FFFDF8;cursor:grab;user-select:none;transition:border-color .2s,background .15s,opacity .2s}
+.rank-item.dragging{opacity:.4;border-color:var(--gold)}.rank-item.over{border-color:var(--gold);background:var(--cream-dark)}
+.rk-num{width:24px;height:24px;border-radius:50%;background:var(--cream-dark);border:.5px solid var(--border-1);font-size:11px;font-weight:500;color:var(--text-3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s,color .25s,border-color .25s}
+.rank-item.placed .rk-num{background:var(--gold);border-color:var(--gold);color:#fff}
+.rk-lbl{font-size:13.5px;color:var(--text-1);flex:1}
+.rk-handle{color:var(--text-4);font-size:16px;display:flex;align-items:center}
+.drag-note{font-size:11.5px;color:var(--text-4);margin-top:9px;font-style:italic;display:flex;align-items:center;gap:6px}
 
-  /* ── SPLIT LAYOUT ─────────────────────────────── */
-  .split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  @media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
-  .split-label {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--ink-3);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 8px;
-  }
+/* SLIDER */
+.slider-context{font-size:12.5px;color:var(--text-2);line-height:1.65;padding:.9rem 1.1rem;border:.5px solid var(--border-2);border-radius:var(--r-md);background:var(--cream-dark);margin-bottom:1.5rem}
+.slider-context strong{color:var(--text-1);font-weight:500}
+.sl-ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-4);margin-bottom:.55rem}
+input[type="range"]{width:100%;accent-color:var(--gold);cursor:pointer}
+.sl-readout{text-align:center;margin-top:.9rem}
+.sl-big{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold)}
+.sl-mini{font-size:11.5px;color:var(--text-4);margin-top:2px}
 
-  /* ── OPTION ROWS ──────────────────────────────── */
-  .opts { display: flex; flex-direction: column; gap: 6px; }
-  .opt-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    font-size: 14px;
-    color: var(--ink);
-    line-height: 1.45;
-    transition: background 0.15s, border-color 0.15s;
-    user-select: none;
-  }
-  .opt-label:hover { background: var(--surface-3); border-color: var(--border-2); }
-  .opt-label input[type="radio"],
-  .opt-label input[type="checkbox"] { display: none; }
-  .opt-label input[type="radio"]:checked   ~ .opt-box { background: var(--accent-2); border-color: var(--accent-2); }
-  .opt-label input[type="checkbox"]:checked ~ .opt-box { background: var(--accent-2); border-color: var(--accent-2); }
-  .opt-label input[type="radio"]:checked   ~ .opt-box::after,
-  .opt-label input[type="checkbox"]:checked ~ .opt-box::after { opacity: 1; }
-  .opt-label:has(input:checked) { background: var(--accent-light); border-color: var(--accent-2); }
+/* RESULT */
+.result-inner{padding:2.5rem}
+.result-band{height:3px;background:linear-gradient(90deg,var(--gold-text),var(--gold-light),var(--gold-pale));margin:-2.5rem -2.5rem 2.5rem}
+.result-eyebrow{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:7px}
+.result-name{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--text-1);line-height:1.2;margin-bottom:.45rem}
+.result-tag{display:inline-block;font-size:11px;padding:3px 11px;border-radius:4px;background:var(--gold-pale);color:var(--gold-text);margin-bottom:1.25rem;letter-spacing:.05em;font-weight:500}
+.result-desc{font-size:13.5px;color:var(--text-2);line-height:1.75;margin-bottom:2rem;padding-bottom:2rem;border-bottom:.5px solid var(--border-2)}
+.insight-box{border:.5px solid var(--gold-light);border-radius:var(--r-md);padding:1.1rem 1.2rem;background:var(--gold-pale);margin-bottom:2rem}
+.insight-eyebrow{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:.5rem;display:flex;align-items:center;gap:6px}
+.insight-text{font-size:13.5px;color:var(--text-1);line-height:1.65}
+.cta-block{background:var(--ink);border-radius:var(--r-lg);padding:2rem 1.75rem;margin-bottom:1.5rem}
+.cta-headline{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gold-pale);margin-bottom:.4rem;line-height:1.25}
+.cta-sub{font-size:13px;color:#A08050;margin-bottom:1.75rem;line-height:1.6}
+.cta-contacts{display:flex;flex-direction:column;gap:10px;margin-bottom:1.75rem}
+.contact-item{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--gold-pale);text-decoration:none;padding:.7rem .95rem;border:.5px solid rgba(155,109,34,.35);border-radius:var(--r-sm);transition:border-color .2s,background .2s}
+.contact-item:hover{border-color:var(--gold);background:rgba(155,109,34,.1)}
+.contact-item .ico{font-size:18px;color:var(--gold);flex-shrink:0}
+.btn-website{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;border:none;border-radius:var(--r-sm);padding:12px 28px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;letter-spacing:.02em;transition:opacity .2s,transform .1s}
+.btn-website:hover{opacity:.88}.btn-website:active{transform:scale(.97)}
+.btn-website .ico{font-size:16px;color:#fff}
+.reset-link{display:block;text-align:center;font-size:12px;color:var(--text-4);cursor:pointer;margin-top:.75rem;text-decoration:underline;text-underline-offset:3px;background:none;border:none;font-family:inherit;width:100%}
+.reset-link:hover{color:var(--text-3)}
 
-  .opt-box {
-    width: 17px;
-    height: 17px;
-    min-width: 17px;
-    border: 1.5px solid var(--border-2);
-    border-radius: 50%;
-    margin-top: 1px;
-    position: relative;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  .opt-box::after {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 6px; height: 6px;
-    background: #fff;
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity 0.15s;
-  }
-  .opt-box.square { border-radius: 4px; }
-  .opt-box.square::after {
-    width: 9px; height: 7px;
-    background: none;
-    border: none;
-    content: '✓';
-    font-size: 10px;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    top: 2px; left: 1px;
-    transform: none;
-  }
 
-  /* ── GRID OPTIONS ─────────────────────────────── */
-  .opts-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-  @media (max-width: 480px) { .opts-grid { grid-template-columns: 1fr; } }
+/* CONTACT DETAILS — OPTIONAL */
+.contact-inner{padding:3rem 2.5rem 2.5rem}
+.contact-eyebrow{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;display:flex;align-items:center;gap:10px}
+.contact-eyebrow::after{content:'';flex:1;height:.5px;background:var(--border-2)}
+.optional-badge{display:inline-flex;align-items:center;border:.5px solid var(--gold-light);border-radius:999px;padding:3px 9px;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text);background:var(--gold-pale);margin-bottom:1rem}
+.contact-headline{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--text-1);line-height:1.16;margin-bottom:.9rem}
+.contact-headline em{color:var(--gold);font-style:italic}
+.contact-body{font-size:13.5px;color:var(--text-2);line-height:1.75;margin-bottom:1.8rem;max-width:500px}
+.contact-form{display:flex;flex-direction:column;gap:14px;margin-bottom:1.6rem}
+.contact-field{display:flex;flex-direction:column;gap:6px}
+.contact-label{font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3)}
+.contact-input{width:100%;border:.5px solid var(--border-2);border-radius:var(--r-md);background:#FFFDF8;color:var(--text-1);font-family:'DM Sans',sans-serif;font-size:14px;padding:13px 14px;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.contact-input:focus{border-color:var(--gold-light);background:var(--cream-dark);box-shadow:0 0 0 3px rgba(155,109,34,.08)}
+.contact-input::placeholder{color:var(--text-4);font-style:italic}
+.contact-note{font-size:12px;color:var(--text-4);line-height:1.65;font-style:italic;border-top:.5px solid var(--border-2);padding-top:1.3rem;margin-top:.3rem}
+.contact-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:.5px solid var(--border-3);padding-top:1.5rem;margin-top:1.5rem}
+.btn-skip{display:flex;align-items:center;gap:6px;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-3);cursor:pointer;padding:8px 0;transition:color .2s;text-decoration:underline;text-underline-offset:3px}
+.btn-skip:hover{color:var(--text-1)}
+.btn-continue{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--gold-pale);border:none;border-radius:var(--r-sm);padding:13px 30px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:.03em;cursor:pointer;transition:background .2s,transform .15s;box-shadow:0 2px 12px rgba(26,15,2,.18)}
+.btn-continue:hover{background:var(--ink-soft)}.btn-continue:active{transform:scale(.97)}
+.btn-continue .ico{font-size:16px;color:var(--gold-pale)}
 
-  /* ── SCALE ─────────────────────────────────────── */
-  .scale-wrap {
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-  }
-
-  .scale-btns {
-    display:flex;
-    gap:5px;
-  }
-
-  .scale-btn-lbl {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-    cursor:pointer;
-  }
-
-  .scale-btn-lbl input {
-    display:none;
-  }
-
-  .scale-circle {
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    border:1px solid var(--border-2);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:13px;
-    font-weight:500;
-    color:var(--ink-2);
-    transition:0.15s;
-  }
-
-  .scale-btn-lbl input:checked ~ .scale-circle {
-    background:var(--accent-2);
-    border-color:var(--accent-2);
-    color:#fff;
-  }
-
-  .scale-ends {
-    display:flex;
-    justify-content:space-between;
-    font-size:11px;
-    color:var(--ink-3);
-  }
-
-  /* ── RANK LIST ─────────────────────────────────── */
-  .rank-list {
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-  }
-  .rank-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
-    cursor: grab;
-    font-size: 14px;
-    color: var(--ink);
-    user-select: none;
-    transition: box-shadow 0.15s, background 0.15s;
-  }
-  .rank-item:active { cursor: grabbing; }
-  .rank-item.dragging { box-shadow: 0 8px 24px rgba(45,45,122,0.15); background: #fff; border-color: var(--accent-2); opacity: 0.95; }
-  .rank-item.drag-over { border-color: var(--gold); background: #fffbf0; }
-  .rank-num-badge {
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 500;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.2s;
-  }
-  .drag-handle {
-    color: var(--ink-3);
-    font-size: 16px;
-    margin-left: auto;
-    flex-shrink: 0;
-  }
-
-  /* ── TEXTAREA ─────────────────────────────────── */
-  textarea {
-    width: 100%;
-    min-height: 100px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    color: var(--ink);
-    background: var(--surface-2);
-    resize: vertical;
-    outline: none;
-    line-height: 1.6;
-    transition: border-color 0.2s;
-  }
-  textarea:focus { border-color: var(--accent-2); background: #fff; }
-  textarea::placeholder { color: var(--ink-3); }
-
-  /* ── TEXT INPUT ───────────────────────────────── */
-  .text-input {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 11px 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    color: var(--ink);
-    background: var(--surface-2);
-    outline: none;
-    line-height: 1.5;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .text-input:focus { border-color: var(--accent-2); background: #fff; }
-  .text-input::placeholder { color: var(--ink-3); }
-  .input-wrap { display: flex; flex-direction: column; gap: 6px; }
-  .input-wrap label {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--ink-3);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-
-  /* ── SUBMIT ───────────────────────────────────── */
-  .submit-area { margin-top: 28px; }
-  .submit-btn {
-    width: 100%;
-    padding: 15px 24px;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    letter-spacing: -0.01em;
-    transition: background 0.2s, transform 0.1s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-  .submit-btn:hover { background: var(--accent-2); }
-  .submit-btn:active { transform: scale(0.99); }
-  .submit-btn:disabled { background: var(--ink-3); cursor: not-allowed; }
-  .privacy-note {
-    text-align: center;
-    font-size: 12px;
-    color: var(--ink-3);
-    margin-top: 14px;
-    line-height: 1.6;
-  }
-
-  /* ── SUCCESS STATE ────────────────────────────── */
-  .success-card {
-    display: none;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 48px 32px;
-    text-align: center;
-    margin-top: 32px;
-  }
-  .success-icon {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: #ecfdf5;
-    border: 1px solid #6ee7b7;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 20px;
-    font-size: 28px;
-  }
-  .success-card h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 24px;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
-  .success-card p { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
-
-  /* ── ERROR NOTE ───────────────────────────────── */
-  .error-note {
-    display: none;
-    background: #fff5f5;
-    border: 1px solid #fca5a5;
-    border-radius: var(--radius-sm);
-    padding: 12px 16px;
-    font-size: 13px;
-    color: #b91c1c;
-    margin-top: 12px;
-    line-height: 1.5;
-  }
+@media(max-width:600px){
+  body{padding:1rem .5rem 3rem}
+  .intro-inner,.contact-inner{padding:2rem 1.5rem 2rem}
+  .intro-headline{font-size:32px}
+  .contact-headline{font-size:28px}
+  .contact-actions{align-items:stretch;flex-direction:column-reverse}
+  .btn-continue{justify-content:center;width:100%}
+  .btn-skip{justify-content:center;width:100%}
+  .q-chrome,.q-body,.nav-row{padding-left:1.5rem;padding-right:1.5rem}
+  .progress-strip{margin-left:1.5rem;margin-right:1.5rem}
+  .result-inner{padding:1.75rem}
+  .result-band{margin:-1.75rem -1.75rem 1.75rem}
+  .result-name{font-size:28px}
+  .cta-block{padding:1.5rem 1.25rem}
+  .cta-headline{font-size:22px}
+}
+@media(max-width:400px){.fc-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div id="shell">
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="logo">Rank <span>Group</span></div>
-    <div class="header-tag">Developer Survey</div>
+  <header class="site-header">
+    <a class="wordmark" href="https://rankgroup.in" target="_blank" rel="noopener">
+      Rank Group <span>&middot; Developer Intelligence</span>
+    </a>
+  </header>
+
+  <div class="card">
+
+    <!-- INTRO -->
+    <div id="s-intro" class="screen active">
+      <div class="intro-inner">
+        <div class="intro-eyebrow">Rank Group &bull; Confidential Assessment</div>
+        <h1 class="intro-headline">What kind of builder<br>are you &mdash; <em>really?</em></h1>
+        <p class="intro-body">10 questions designed by real estate financing specialists &mdash; not a generic survey. Your answers reveal how you think about capital, risk, and partnerships. We use this to have a very different kind of first conversation with you.</p>
+        <div class="intro-meta">
+          <div class="meta-pill"><span class="ico">{ico_clock}</span> 2&ndash;3 minutes</div>
+          <div class="meta-pill"><span class="ico">{ico_lock}</span> Confidential</div>
+          <div class="meta-pill"><span class="ico">{ico_radar}</span> Personality result at the end</div>
+          <div class="meta-pill"><span class="ico">{ico_list}</span> 10 questions</div>
+        </div>
+        <button class="btn-start" onclick="showContactScreen()">
+          Begin Assessment <span class="ico">{ico_arrow_r}</span>
+        </button>
+        <div class="intro-rule"></div>
+        <p class="intro-note">No right or wrong answers. Your instincts matter more than your analysis here. Answer as you are &mdash; not as you think you should be.</p>
+      </div>
+    </div>
+
+
+    <!-- OPTIONAL CONTACT DETAILS -->
+    <div id="s-contact" class="screen">
+      <div class="contact-inner">
+        <div class="contact-eyebrow">Before we begin</div>
+        <div class="optional-badge">Optional details</div>
+        <h2 class="contact-headline">Help us understand<br><em>who is taking the assessment.</em></h2>
+        <p class="contact-body">You can share your details so Rank Group can connect your financing profile to your company. This step is completely optional — you may continue without filling anything.</p>
+        <div class="contact-form">
+          <label class="contact-field">
+            <span class="contact-label">Name <span style="color:var(--text-4);font-weight:400">Optional</span></span>
+            <input class="contact-input" id="lead-name" type="text" placeholder="Your name" maxlength="80" autocomplete="name" />
+          </label>
+          <label class="contact-field">
+            <span class="contact-label">Company Name <span style="color:var(--text-4);font-weight:400">Optional</span></span>
+            <input class="contact-input" id="lead-company" type="text" placeholder="Company / developer name" maxlength="120" autocomplete="organization" />
+          </label>
+          <label class="contact-field">
+            <span class="contact-label">Mobile Number <span style="color:var(--text-4);font-weight:400">Optional</span></span>
+            <input class="contact-input" id="lead-mobile" type="tel" placeholder="Mobile number" maxlength="20" autocomplete="tel" inputmode="tel" />
+          </label>
+        </div>
+        <p class="contact-note">This is not a mandatory lead form. Your quiz result will still be shown even if you leave these fields blank.</p>
+        <div class="contact-actions">
+          <button class="btn-skip" onclick="skipContactAndStart()">Skip this step</button>
+          <button class="btn-continue" onclick="saveContactAndStart()">
+            Continue to Assessment <span class="ico">{ico_arrow_r}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="s-quiz" class="screen">
+      <div class="q-chrome">
+        <span class="chrome-brand">Rank Group</span>
+        <div class="chrome-right">
+          <span class="step-label" id="step-label">1 / 10</span>
+          <div class="step-dots" id="step-dots"></div>
+        </div>
+      </div>
+      <div class="progress-strip"><div class="progress-fill" id="progress-fill" style="width:10%"></div></div>
+      <div class="q-body" id="q-body"></div>
+      <div class="nav-row">
+        <button class="btn-back" id="btn-back" onclick="prevQ()">
+          <span class="ico">{ico_arrow_l}</span> Back
+        </button>
+        <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>
+          Next <span class="ico">{ico_arrow_r}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="s-result" class="screen">
+      <div class="result-inner" id="result-inner"></div>
+    </div>
+
   </div>
-  <div class="progress-bar-wrap">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
-</header>
-
-<div class="form-outer">
-
-  <!-- HERO -->
-  <div class="hero-card">
-    <div class="hero-eyebrow">Debt Syndication Advisory</div>
-    <h1 class="hero-title">Tell us about your <em>financing needs</em></h1>
-    <p class="hero-desc">Help Rank Group understand your project pipeline and debt requirements so we can serve you better. Takes under 3 minutes.</p>
-    <div class="hero-meta">
-      <div class="meta-pill">
-        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        3 minutes
-      </div>
-      <div class="meta-pill">
-        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-        Confidential
-      </div>
-      <div class="meta-pill">
-        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-        9 questions
-      </div>
-    </div>
-  </div>
-
-  <form id="surveyForm" novalidate>
-
-    <!-- ── SECTION 0: CONTACT DETAILS ── -->
-    <div class="section-label">Your details</div>
-
-    <div class="q-card">
-      <div class="q-num">Contact info <span class="req">*</span></div>
-      <div class="q-title">Who are we speaking with?</div>
-      <div class="q-hint">Your name and group / company name are required so we can follow up</div>
-      <div class="split" style="margin-bottom:14px;">
-        <div class="input-wrap">
-          <label for="contactName">Your name <span style="color:#e24b4a;">*</span></label>
-          <input class="text-input" type="text" id="contactName" name="contactName" placeholder="e.g. Rahul Mehta" required />
-        </div>
-        <div class="input-wrap">
-          <label for="groupName">Developer / group name <span style="color:#e24b4a;">*</span></label>
-          <input class="text-input" type="text" id="groupName" name="groupName" placeholder="e.g. Prestige Group" required />
-        </div>
-      </div>
-      <div class="input-wrap" style="max-width:280px;">
-        <label for="contactNumber">Mobile number <span style="color:var(--ink-3);font-weight:400;text-transform:none;letter-spacing:0;">— optional</span></label>
-        <input class="text-input" type="tel" id="contactNumber" name="contactNumber" placeholder="e.g. +91 98765 43210" />
-      </div>
-    </div>
-
-    <!-- ── SECTION 1: COMPANY PROFILE ── -->
-    <div class="section-label">Company profile</div>
-
-    <!-- Q1 -->
-    <div class="q-card">
-      <div class="q-num">Q1 of 9 <span class="req">*</span></div>
-      <div class="q-title">What best describes your company — and how large are your projects?</div>
-      <div class="q-hint">Select your primary business type and annual GDV range</div>
-      <div class="split">
-        <div>
-          <div class="split-label">Business type</div>
-          <div class="opts" id="businessType">
-            <label class="opt-label"><input type="radio" name="businessType" value="Residential (apartments, villas, plots)" required /><div class="opt-box"></div>Residential (apartments, villas, plots)</label>
-            <label class="opt-label"><input type="radio" name="businessType" value="Commercial (offices, retail, mixed-use)" /><div class="opt-box"></div>Commercial (offices, retail, mixed-use)</label>
-            <label class="opt-label"><input type="radio" name="businessType" value="Township / large-scale" /><div class="opt-box"></div>Township / large-scale</label>
-            <label class="opt-label"><input type="radio" name="businessType" value="Industrial / warehousing" /><div class="opt-box"></div>Industrial / warehousing</label>
-            <label class="opt-label"><input type="radio" name="businessType" value="Diversified" /><div class="opt-box"></div>Diversified</label>
-          </div>
-        </div>
-        <div>
-          <div class="split-label">Annual GDV launched</div>
-          <div class="opts" id="annualGDV">
-            <label class="opt-label"><input type="radio" name="annualGDV" value="Below ₹100 Cr" required /><div class="opt-box"></div>Below ₹100 Cr</label>
-            <label class="opt-label"><input type="radio" name="annualGDV" value="₹100 Cr – ₹500 Cr" /><div class="opt-box"></div>₹100 Cr – ₹500 Cr</label>
-            <label class="opt-label"><input type="radio" name="annualGDV" value="₹500 Cr – ₹1,000 Cr" /><div class="opt-box"></div>₹500 Cr – ₹1,000 Cr</label>
-            <label class="opt-label"><input type="radio" name="annualGDV" value="₹1,000 Cr – ₹5,000 Cr" /><div class="opt-box"></div>₹1,000 Cr – ₹5,000 Cr</label>
-            <label class="opt-label"><input type="radio" name="annualGDV" value="Above ₹5,000 Cr" /><div class="opt-box"></div>Above ₹5,000 Cr</label>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── SECTION 2: FINANCING ── -->
-    <div class="section-label">Current financing structure</div>
-
-    <!-- Q2 -->
-    <div class="q-card">
-      <div class="q-num">Q2 of 9 <span class="req">*</span></div>
-      <div class="q-title">Which debt instruments have you used in the last 2 years, and how do you approach borrowing?</div>
-      <div class="q-hint">Select all instruments that apply</div>
-      <div class="opts-grid" style="margin-bottom:18px;" id="debtInstruments">
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Bank construction finance (PSU / private)" /><div class="opt-box square"></div>Bank construction finance (PSU / private)</label>
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Large NBFC (Piramal, HDFC Capital, Godrej)" /><div class="opt-box square"></div>Large NBFC (Piramal, HDFC Capital, Godrej)</label>
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Mid-size / boutique NBFC" /><div class="opt-box square"></div>Mid-size / boutique NBFC</label>
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="NCD / debenture issuances" /><div class="opt-box square"></div>NCD / debenture issuances</label>
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Mezzanine / structured debt" /><div class="opt-box square"></div>Mezzanine / structured debt</label>
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="HFC (Housing Finance Companies)" /><div class="opt-box square"></div>HFC (Housing Finance Companies)</label>
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Land acquisition / LRD loans" /><div class="opt-box square"></div>Land acquisition / LRD loans</label>
-        <label class="opt-label"><input type="checkbox" name="debtInstruments" value="Promoter / family funding only" /><div class="opt-box square"></div>Promoter / family funding only</label>
-      </div>
-      <div class="split-label">Overall borrowing approach</div>
-      <div class="opts" id="borrowingApproach">
-        <label class="opt-label"><input type="radio" name="borrowingApproach" value="Conservative — minimal debt" required /><div class="opt-box"></div>Conservative — minimal debt</label>
-        <label class="opt-label"><input type="radio" name="borrowingApproach" value="Balanced — debt and own funds" /><div class="opt-box"></div>Balanced — debt and own funds</label>
-        <label class="opt-label"><input type="radio" name="borrowingApproach" value="Aggressive — high leverage for growth" /><div class="opt-box"></div>Aggressive — high leverage for growth</label>
-      </div>
-    </div>
-
-    <!-- ── SECTION 3: PAIN POINTS ── -->
-    <div class="section-label">Pain points</div>
-
-    <!-- Q3 -->
-    <div class="q-card">
-      <div class="q-num">Q3 of 9 <span class="req">*</span></div>
-      <div class="q-title">What are your biggest challenges when raising construction debt today?</div>
-      <div class="q-hint">Select all that apply</div>
-      <div class="opts-grid" id="challenges">
-        <label class="opt-label"><input type="checkbox" name="challenges" value="High cost of capital / interest rates" /><div class="opt-box square"></div>High cost of capital / interest rates</label>
-        <label class="opt-label"><input type="checkbox" name="challenges" value="Lengthy due diligence and approvals" /><div class="opt-box square"></div>Lengthy due diligence and approvals</label>
-        <label class="opt-label"><input type="checkbox" name="challenges" value="Stringent collateral requirements" /><div class="opt-box square"></div>Stringent collateral requirements</label>
-        <label class="opt-label"><input type="checkbox" name="challenges" value="Limited appetite for early-stage projects" /><div class="opt-box square"></div>Limited appetite for early-stage projects</label>
-        <label class="opt-label"><input type="checkbox" name="challenges" value="Onerous covenants / conditions precedent" /><div class="opt-box square"></div>Onerous covenants / conditions precedent</label>
-        <label class="opt-label"><input type="checkbox" name="challenges" value="Managing multiple lenders in a consortium" /><div class="opt-box square"></div>Managing multiple lenders in a consortium</label>
-        <label class="opt-label"><input type="checkbox" name="challenges" value="RERA-related lender hesitation" /><div class="opt-box square"></div>RERA-related lender hesitation</label>
-        <label class="opt-label"><input type="checkbox" name="challenges" value="Difficulty getting unsecured deals" /><div class="opt-box square"></div>Difficulty getting unsecured deals</label>
-      </div>
-    </div>
-
-    <!-- ── SECTION 4: LENDER PREFERENCES ── -->
-    <div class="section-label">Lender preferences</div>
-
-    <!-- Q4 -->
-    <div class="q-card">
-      <div class="q-num">Q4 of 9 <span class="req">*</span></div>
-      <div class="q-title">At what project stage do you prefer to onboard debt — and what loan tenure suits you best?</div>
-      <div class="split">
-        <div>
-          <div class="split-label">Preferred onboarding stage</div>
-          <div class="opts" id="onboardingStage">
-            <label class="opt-label"><input type="radio" name="onboardingStage" value="Land acquisition" required /><div class="opt-box"></div>Land acquisition</label>
-            <label class="opt-label"><input type="radio" name="onboardingStage" value="Pre-RERA / pre-approvals" /><div class="opt-box"></div>Pre-RERA / pre-approvals</label>
-            <label class="opt-label"><input type="radio" name="onboardingStage" value="Post-RERA" /><div class="opt-box"></div>Post-RERA</label>
-            <label class="opt-label"><input type="radio" name="onboardingStage" value="Early construction (0–30%)" /><div class="opt-box"></div>Early construction (0–30%)</label>
-            <label class="opt-label"><input type="radio" name="onboardingStage" value="Mid construction (30–70%)" /><div class="opt-box"></div>Mid construction (30–70%)</label>
-            <label class="opt-label"><input type="radio" name="onboardingStage" value="Last-mile / near-completion" /><div class="opt-box"></div>Last-mile / near-completion</label>
-          </div>
-        </div>
-        <div>
-          <div class="split-label">Preferred loan tenure</div>
-          <div class="opts" id="loanTenure">
-            <label class="opt-label"><input type="radio" name="loanTenure" value="12 – 24 months" required /><div class="opt-box"></div>12 – 24 months</label>
-            <label class="opt-label"><input type="radio" name="loanTenure" value="24 – 36 months" /><div class="opt-box"></div>24 – 36 months</label>
-            <label class="opt-label"><input type="radio" name="loanTenure" value="36 – 48 months" /><div class="opt-box"></div>36 – 48 months</label>
-            <label class="opt-label"><input type="radio" name="loanTenure" value="48 months and above" /><div class="opt-box"></div>48 months and above</label>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Q5 -->
-    <div class="q-card">
-      <div class="q-num">Q5 of 9 <span class="req">*</span></div>
-      <div class="q-title">When choosing a lender, what matters most to you?</div>
-      <div class="q-hint">Select one</div>
-      <div class="opts" id="lenderPriority">
-        <label class="opt-label"><input type="radio" name="lenderPriority" value="Lower rate — even with stricter disbursement controls" required /><div class="opt-box"></div>Lower rate — even with stricter disbursement controls</label>
-        <label class="opt-label"><input type="radio" name="lenderPriority" value="Moderate rate with moderate restrictions" /><div class="opt-box"></div>Moderate rate with moderate restrictions</label>
-        <label class="opt-label"><input type="radio" name="lenderPriority" value="Higher rate but minimal disbursement restrictions" /><div class="opt-box"></div>Higher rate but minimal disbursement restrictions</label>
-      </div>
-    </div>
-
-    <!-- ── SECTION 5: ADVISOR ── -->
-    <div class="section-label">Advisor relationship</div>
-
-    <!-- Q6 -->
-    <div class="q-card">
-      <div class="q-num">Q6 of 9 <span class="req">*</span></div>
-      <div class="q-title">Rank what matters most when choosing a debt syndication advisor.</div>
-      <div class="q-hint">Drag and drop to reorder — 1 is most important</div>
-      <div class="rank-list" id="rankList">
-        <div class="rank-item" draggable="true" data-value="Access to a wide lender network"><div class="rank-num-badge">1</div>Access to a wide lender network<span class="drag-handle">⠿</span></div>
-        <div class="rank-item" draggable="true" data-value="Speed and execution certainty"><div class="rank-num-badge">2</div>Speed and execution certainty<span class="drag-handle">⠿</span></div>
-        <div class="rank-item" draggable="true" data-value="Competitive interest rate outcomes"><div class="rank-num-badge">3</div>Competitive interest rate outcomes<span class="drag-handle">⠿</span></div>
-        <div class="rank-item" draggable="true" data-value="Structuring expertise (LTV, tenor, covenants)"><div class="rank-num-badge">4</div>Structuring expertise (LTV, tenor, covenants)<span class="drag-handle">⠿</span></div>
-        <div class="rank-item" draggable="true" data-value="Track record in similar deals"><div class="rank-num-badge">5</div>Track record in similar deals<span class="drag-handle">⠿</span></div>
-        <div class="rank-item" draggable="true" data-value="Confidentiality and discretion"><div class="rank-num-badge">6</div>Confidentiality and discretion<span class="drag-handle">⠿</span></div>
-      </div>
-    </div>
-
-    <!-- ── SECTION 6: DECISION MAKING ── -->
-    <div class="section-label">Decision-making</div>
-
-    <!-- Q7 -->
-    <div class="q-card">
-      <div class="q-num">Q7 of 9 <span class="req">*</span></div>
-      <div class="q-title">Who drives debt fundraising decisions — and how quickly does internal approval happen once a term sheet arrives?</div>
-      <div class="split">
-        <div>
-          <div class="split-label">Primary decision-maker</div>
-          <div class="opts" id="decisionMaker">
-            <label class="opt-label"><input type="radio" name="decisionMaker" value="Promoter / MD / CMD" required /><div class="opt-box"></div>Promoter / MD / CMD</label>
-            <label class="opt-label"><input type="radio" name="decisionMaker" value="CFO / Finance Director" /><div class="opt-box"></div>CFO / Finance Director</label>
-            <label class="opt-label"><input type="radio" name="decisionMaker" value="Finance committee" /><div class="opt-box"></div>Finance committee</label>
-            <label class="opt-label"><input type="radio" name="decisionMaker" value="Board approval required" /><div class="opt-box"></div>Board approval required</label>
-          </div>
-        </div>
-        <div>
-          <div class="split-label">Internal approval timeline</div>
-          <div class="opts" id="approvalTimeline">
-            <label class="opt-label"><input type="radio" name="approvalTimeline" value="Less than 1 week" required /><div class="opt-box"></div>Less than 1 week</label>
-            <label class="opt-label"><input type="radio" name="approvalTimeline" value="1 – 2 weeks" /><div class="opt-box"></div>1 – 2 weeks</label>
-            <label class="opt-label"><input type="radio" name="approvalTimeline" value="2 – 4 weeks" /><div class="opt-box"></div>2 – 4 weeks</label>
-            <label class="opt-label"><input type="radio" name="approvalTimeline" value="More than 4 weeks" /><div class="opt-box"></div>More than 4 weeks</label>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── SECTION 7: FUTURE OUTLOOK ── -->
-    <div class="section-label">Future pipeline</div>
-
-    <!-- Q8 -->
-    <div class="q-card">
-      <div class="q-num">Q8 of 9 <span class="req">*</span></div>
-      <div class="q-title">How many projects will need debt syndication support in the next 12–18 months — and how likely are you to use a dedicated advisor?</div>
-      <div class="split">
-        <div>
-          <div class="split-label">Projects needing support</div>
-          <div class="opts" id="projectsPipeline">
-            <label class="opt-label"><input type="radio" name="projectsPipeline" value="None currently planned" required /><div class="opt-box"></div>None currently planned</label>
-            <label class="opt-label"><input type="radio" name="projectsPipeline" value="1 project" /><div class="opt-box"></div>1 project</label>
-            <label class="opt-label"><input type="radio" name="projectsPipeline" value="2 – 3 projects" /><div class="opt-box"></div>2 – 3 projects</label>
-            <label class="opt-label"><input type="radio" name="projectsPipeline" value="4 or more projects" /><div class="opt-box"></div>4 or more projects</label>
-          </div>
-        </div>
-        <div>
-          <div class="split-label">Likelihood to engage an advisor (1–7)</div>
-          <div class="scale-wrap">
-            <div class="scale-btns" id="advisorLikelihood">
-              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="1" required /><div class="scale-circle">1</div></label>
-              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="2" /><div class="scale-circle">2</div></label>
-              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="3" /><div class="scale-circle">3</div></label>
-              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="4" /><div class="scale-circle">4</div></label>
-              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="5" /><div class="scale-circle">5</div></label>
-              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="6" /><div class="scale-circle">6</div></label>
-              <label class="scale-btn-lbl"><input type="radio" name="advisorLikelihood" value="7" /><div class="scale-circle">7</div></label>
-            </div>
-            <div class="scale-ends"><span>Very unlikely</span><span>Very likely</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Q9 -->
-    <div class="q-card">
-      <div class="q-num">Q9 of 9 — Optional</div>
-      <div class="q-title">What do you wish a debt advisor truly understood about your financing needs?</div>
-      <div class="q-hint">Optional — but the most valuable question on this form</div>
-      <textarea name="openFeedback" id="openFeedback" placeholder="Your thoughts here..."></textarea>
-    </div>
-
-    <!-- SUBMIT -->
-    <div class="submit-area">
-      <button type="submit" class="submit-btn" id="submitBtn">
-        <span id="submitText">Submit response</span>
-        <svg id="submitArrow" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-      <div class="error-note" id="errorNote">Something went wrong submitting your response. Please try again or contact us directly.</div>
-      <p class="privacy-note">Responses are confidential and used solely by Rank Group for client research.<br>We do not share your data with lenders or third parties without your consent.</p>
-    </div>
-
-  </form>
-
-  <!-- SUCCESS -->
-  <div class="success-card" id="successCard">
-    <div class="success-icon">✓</div>
-    <h2>Thank you for responding</h2>
-    <p>Your input has been recorded. The Rank Group team will be in touch shortly.<br><br>
-    <strong style="color:var(--ink);">Rank Group · Debt Syndication Advisory</strong></p>
-  </div>
-
-</div><!-- /form-outer -->
+</div>
 
 <script>
-// ── CONFIGURATION ─────────────────────────────────────────────
-// !! Replace this with your deployed Apps Script Web App URL !!
-var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6kTcQvHwRm9_CvgprJ_CHbUhpvSuEngUM82OMyXZdt5F36lXsduUrIaWqH6K79ApS/exec";
+// ── SVG icon map (inline, no CDN) ──────────────────────────────────────────
+const I = {
+  arrow_r:  `<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  arrow_l:  `<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`,
+  clock:    `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
+  lock:     `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`,
+  radar:    `<svg viewBox="0 0 24 24"><path d="M12 12m-1 0a1 1 0 102 0 1 1 0 10-2 0"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4M3.5 3.5a14 14 0 000 17M20.5 3.5a14 14 0 010 17"/></svg>`,
+  list:     `<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"/></svg>`,
+  bulb:     `<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 017 7c0 2.5-1.3 4.7-3.3 6H8.3A7.1 7.1 0 015 9a7 7 0 017-7z"/></svg>`,
+  phone:    `<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>`,
+  mail:     `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`,
+  world:    `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>`,
+  sparkle:  `<svg viewBox="0 0 24 24"><path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"/><path d="M5 3l.7 2.3L8 6l-2.3.7L5 9l-.7-2.3L2 6l2.3-.7z" opacity=".5"/></svg>`,
+  grip:     `<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1" fill="currentColor" stroke="none"/></svg>`,
+  move:     `<svg viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>`,
+  // option icons
+  hourglass:`<svg viewBox="0 0 24 24"><path d="M6 2h12v6l-4 4 4 4v6H6v-6l4-4-4-4z"/></svg>`,
+  alert:    `<svg viewBox="0 0 24 24"><path d="M12 9v4M12 17v.01M10.3 3.6L2 20h20L13.7 3.6a2 2 0 00-3.4 0z"/></svg>`,
+  chart:    `<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="6" r="1"/><path d="M6 18l6-6 3 3 5-7" stroke-width="1.75"/></svg>`,
+  receipt:  `<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16l-3-2-2 2-2-2-2 2-2-2zM9 7h6M9 11h6M9 15h4"/><path d="M17 17l2 2" stroke-width="2.5"/></svg>`,
+  pencil:   `<svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>`,
+  award:    `<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.3 14.7L7 22l5-3 5 3-1.3-7.3"/></svg>`,
+  userchk:  `<svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM3 21v-1a7 7 0 0110.5-6.1"/><path d="M16 19l2 2 4-4"/></svg>`,
+  dotschart:`<svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="10" cy="13" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="7" r="1.5" fill="currentColor" stroke="none"/><circle cx="20" cy="4" r="1.5" fill="currentColor" stroke="none"/><path d="M5 19l5-6 5-6 5-3" stroke-width="1.75"/></svg>`,
+  refresh:  `<svg viewBox="0 0 24 24"><path d="M20 11A8 8 0 104 15"/><path d="M4 21v-6h6"/></svg>`,
+  satellite:`<svg viewBox="0 0 24 24"><path d="M4.5 9.5l9-9 5 5-9 9zM5 15l-2 2 4 4 2-2M15 5l2-2 4 4-2 2M13 17l4-4 3 3-4 4zM3 21l3-3"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>`,
+  trending: `<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h6v6"/></svg>`,
+  phonecall:`<svg viewBox="0 0 24 24"><path d="M15 10a5 5 0 015 5"/><path d="M15 6a9 9 0 019 9"/><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>`,
+  crown:    `<svg viewBox="0 0 24 24"><path d="M3 17l3-8 5 4 3-8 3 8 3-4v9H3v-9z"/><path d="M3 21h18" stroke-width="2"/></svg>`,
+  satellite2:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>`,
+  users:    `<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-1a6 6 0 0112 0v1"/><path d="M16 3.1a4 4 0 010 7.8M21 21v-1a6 6 0 00-4.3-5.8"/></svg>`,
+  target:   `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>`,
+  bolt:     `<svg viewBox="0 0 24 24"><path d="M13 3l-7 10h7l-1 8 7-10h-7z"/></svg>`,
+  shield:   `<svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 9.7-8 11-4.5-1.3-8-6-8-11V7z"/><path d="M9 12l2 2 4-4"/></svg>`,
+};
 
-// ── PROGRESS BAR ──────────────────────────────────────────────
-(function() {
-  var cards = document.querySelectorAll('.q-card');
-  var bar   = document.getElementById('progressBar');
-  function update() {
-    var answered = 0;
-    cards.forEach(function(card) {
-      var radios    = card.querySelectorAll('input[type="radio"]:checked');
-      var checks    = card.querySelectorAll('input[type="checkbox"]:checked');
-      var textarea  = card.querySelector('textarea');
-      if (radios.length || checks.length || (textarea && textarea.value.trim())) answered++;
-    });
-    bar.style.width = Math.round((answered / cards.length) * 100) + '%';
+function svg(key, cls="") {
+  return `<span class="ico ${cls}" style="font-size:inherit">${I[key]||I.arrow_r}</span>`;
+}
+
+// ── Questions ─────────────────────────────────────────────────────────────
+const QS = [
+  {
+    id:1, type:"scenario", eyebrow:"The beginning",
+    text:"Think back to the first major construction finance or LAP deal you ever closed. What made you choose that particular lender or advisor?",
+    sub:"The reason you chose your first source of capital reveals more about you than any deal since.",
+    opts:[
+      {h:"Someone I trusted referred them",       b:"A colleague, a friend, or a mentor made the introduction. I moved on that relationship.",                 val:"referral"},
+      {h:"They were the only ones who said yes",  b:"Others turned me down or stalled. This lender moved. Beggars can&rsquo;t be choosers &mdash; and it taught me a lot.",  val:"necessity"},
+      {h:"They offered the best terms I could find", b:"I shopped around. I compared. I went with whoever gave me the most competitive structure.",             val:"terms"},
+      {h:"They genuinely understood my project",  b:"Unlike the others, they asked the right questions and gave me a structure that fit my site.",              val:"understanding"}
+    ],
+    score:{referral:{relationship:3,trust:2},necessity:{urgency:2,control:1},terms:{cost:3,control:1},understanding:{structured:2,trust:2,network:1}}
+  },
+  {
+    id:2, type:"scenario", eyebrow:"Your experience",
+    text:"Recall your last significant financing decision. What quietly kept you up at night?",
+    sub:"The most honest answer is usually the first one that comes to mind.",
+    opts:[
+      {h:"Did I leave a better deal on the table?",            b:"A nagging feeling that a sharper advisor could have gotten me a meaningfully better structure.",              val:"fomo"},
+      {h:"Will this lender become difficult mid-project?",     b:"Signed, but watching for the fine print &mdash; covenant traps, delayed tranches, sudden conditions.",      val:"covenant_fear"},
+      {h:"Am I moving too fast without enough information?",   b:"The deal felt right, but the due diligence felt rushed. I said yes before I was fully ready.",               val:"speed_regret"},
+      {h:"Is my advisor really working for me &mdash; or for the lender?", b:"A quiet suspicion about whose interests the advisory firm was actually protecting.",             val:"alignment_doubt"}
+    ],
+    score:{fomo:{network:2,cost:2},covenant_fear:{control:3,trust:-1},speed_regret:{control:2,urgency:-1},alignment_doubt:{trust:-2,relationship:3}}
+  },
+  {
+    id:3, type:"scenario", eyebrow:"Scenario",
+    text:"Your site is 60% complete. Collections are slower than expected. What&rsquo;s your move?",
+    sub:"Choose the scenario closest to your actual approach.",
+    opts:[
+      {h:"Bridge it aggressively",            b:"Pull in short-term construction finance &mdash; even at premium cost &mdash; and push to complete.",   val:"aggressive"},
+      {h:"Renegotiate with existing lenders", b:"Go back to the drawing board. Restructure the current facility before touching new debt.",               val:"restructure"},
+      {h:"Slow down and conserve",            b:"Throttle construction pace. Protect cash. Don&rsquo;t add leverage.",                                   val:"conservative"},
+      {h:"Explore an equity-debt combo",      b:"Bring in a structured funding partner. Share upside to protect the project.",                            val:"structured"}
+    ],
+    score:{aggressive:{risk:3,urgency:2},restructure:{control:3,trust:1},conservative:{control:3,risk:-2},structured:{structured:3,network:2}}
+  },
+  {
+    id:4, type:"ranking", eyebrow:"Your priorities",
+    text:"Rank these from most to least important in a funding deal.",
+    sub:"Drag to reorder. What you place last reveals as much as what you place first.",
+    items:[
+      {lbl:"Speed of closure",                        val:"speed"},
+      {lbl:"Interest rate / cost of funds",           val:"cost"},
+      {lbl:"Lender compliance",                       val:"compliance"},
+      {lbl:"Flexibility of drawdown structure",       val:"flexibility"},
+      {lbl:"Advisor&rsquo;s guidance through the process", val:"support"}
+    ]
+  },
+  {
+    id:5, type:"fc4", eyebrow:"Trust signal",
+    text:"You&rsquo;re evaluating advisory firms for a critical deal. Which one do you instinctively call first?",
+    sub:"",
+    opts:[
+      {icoKey:"award",    title:"The Credentialed Institution", desc:"12 years, &thinsp;&#8377;3,000 Cr closed, large professional team, data-driven process",                              val:"institutional"},
+      {icoKey:"userchk",  title:"The Connected Insider",        desc:"Founder personally knows your city&rsquo;s top lenders &mdash; smaller firm, laser-focused",                         val:"relationship"},
+      {icoKey:"dotschart",title:"The Structuring Specialist",   desc:"Known for complex, creative debt structures &mdash; LAP, mezzanine, inventory funding",                               val:"specialist"},
+      {icoKey:"refresh",  title:"The Lender Turned Advisor",    desc:"Spent 15 years inside a bank&rsquo;s credit committee &mdash; now sits firmly on your side of the table",            val:"ex_lender"}
+    ],
+    score:{institutional:{trust:2,control:1},relationship:{relationship:3,trust:1},specialist:{structured:3,network:1},ex_lender:{trust:3,control:2}}
+  },
+  {
+    id:6, type:"slider", eyebrow:"Rate sensitivity",
+    text:"How much does the interest rate alone drive your choice of lender or advisor?",
+    sub:"",
+    context:"<strong>A quick note on rates:</strong> Even a 0.5% difference in annual interest &mdash; say 14% vs 14.5% &mdash; on a &thinsp;&#8377;50 Cr facility adds up to <strong>&#8377;25 lakh per year</strong> in additional interest cost. This question asks: how much does that number alone shape your decision?",
+    leftLabel:"Rate is just one factor",
+    rightLabel:"Rate is everything",
+    sliderLabels:["I care about the full picture","Rate matters but isn&rsquo;t decisive","It&rsquo;s an important factor","Rate strongly shapes my shortlist","Rate is my primary filter"]
+  },
+  {
+    id:7, type:"mcq-other", eyebrow:"Pain point",
+    text:"What has been your biggest frustration with lenders or advisors in the past?",
+    sub:"Be honest &mdash; this is the most useful answer you&rsquo;ll give us.",
+    opts:[
+      {icoKey:"hourglass", main:"Too slow",                      hint:"Approvals take forever. I lose deals waiting.",                     val:"slow"},
+      {icoKey:"alert",     main:"Overpromised, underdelivered",  hint:"Commitments made, then conditions changed at signing.",             val:"trust_broken"},
+      {icoKey:"chart",     main:"Didn&rsquo;t understand my business", hint:"Generic solutions &mdash; not built for my project type.",   val:"generic"},
+      {icoKey:"receipt",   main:"Hidden costs and fine print",   hint:"The rate was fine. The covenants weren&rsquo;t.",                  val:"opacity"},
+      {icoKey:"pencil",    main:"Something else",                hint:"",                                                                  val:"other", isOther:true}
+    ],
+    score:{slow:{urgency:2},trust_broken:{trust:-2,relationship:2},generic:{network:2,structured:2},opacity:{control:2,trust:-1},other:{}}
+  },
+  {
+    id:8, type:"fc4", eyebrow:"Your relationship style",
+    text:"How do you want your advisory firm to stay connected with you &mdash; beyond the active deal?",
+    sub:"Choose the style that would make you feel genuinely served, not just managed.",
+    opts:[
+      {icoKey:"satellite",  title:"On-call, not intrusive",          desc:"Reach out when I need you. Don&rsquo;t fill my calendar with check-ins I didn&rsquo;t ask for.", val:"on_demand"},
+      {icoKey:"trending",   title:"Proactive market intelligence",   desc:"Send me relevant updates &mdash; rate movements, new lender appetite, regulatory shifts.",       val:"intel"},
+      {icoKey:"phonecall",  title:"Regular strategic check-ins",     desc:"A quarterly call where we review my portfolio posture and how the credit market is moving.",      val:"strategic_checkins"},
+      {icoKey:"crown",      title:"Embedded as part of my core team",desc:"Know my projects as well as I do. Anticipate needs before I have to articulate them.",           val:"embedded"}
+    ],
+    score:{on_demand:{control:2,urgency:1},intel:{structured:2,network:1},strategic_checkins:{relationship:2,trust:2},embedded:{relationship:3,trust:2}}
+  },
+  {
+    id:9, type:"scenario", eyebrow:"Your decision style",
+    text:"A lender your advisor introduced is offering &thinsp;&#8377;40 Cr at 12.5%. Another lender &mdash; one you found yourself &mdash; offers &thinsp;&#8377;40 Cr at 12%. What do you do?",
+    sub:"There&rsquo;s no correct answer. What would you actually do?",
+    opts:[
+      {h:"Take the advisor&rsquo;s lender &mdash; the relationship is the value",  b:"The advisor knows this lender&rsquo;s culture. A 50 bps gap is not worth navigating an unknown lender alone.",                              val:"trust_advisor"},
+      {h:"Take the cheaper lender and tell the advisor",                           b:"50 bps on &thinsp;&#8377;40 Cr is real money. I&rsquo;ll manage the new lender relationship &mdash; that&rsquo;s my job.",                  val:"cost_driven"},
+      {h:"Ask the advisor to match or explain the gap",                            b:"I share the competing offer and expect the advisor to close the gap or justify why the higher-rate lender is still right.",                   val:"negotiate"},
+      {h:"Run a quick independent check before deciding",                          b:"Before committing, I&rsquo;d verify both lenders&rsquo; track records &mdash; covenants, disbursement timelines, reviews.",                  val:"verify"}
+    ],
+    score:{trust_advisor:{relationship:3,trust:2},cost_driven:{cost:3,urgency:1},negotiate:{control:2,network:1},verify:{control:3,trust:1}}
+  },
+  {
+    id:10, type:"mcq", eyebrow:"The ask",
+    text:"What does your ideal advisory relationship look like &mdash; honestly?",
+    sub:"Not what you think you should want. What you actually want.",
+    opts:[
+      {icoKey:"satellite2", main:"On-demand access",       hint:"Available when I need them. Invisible when I don&rsquo;t.",                         val:"on_demand"},
+      {icoKey:"users",      main:"Embedded partner",       hint:"Knows my projects. Anticipates my needs. Proactively updates me.",                  val:"embedded"},
+      {icoKey:"target",     main:"Deal-specific specialist",hint:"Call them for a deal. Done. Clean. No retainer obligation.",                       val:"transactional"},
+      {icoKey:"crown",      main:"Strategic growth ally",  hint:"Help me see the next 3 years of funding &mdash; not just this deal.",               val:"strategic"}
+    ],
+    score:{on_demand:{control:2},embedded:{relationship:3,trust:2},transactional:{cost:2,urgency:1},strategic:{structured:2,network:2,trust:1}}
   }
-  document.getElementById('surveyForm').addEventListener('change', update);
-  document.getElementById('openFeedback').addEventListener('input', update);
-})();
+];
 
-// ── DRAG-TO-RANK ──────────────────────────────────────────────
-(function() {
-  var list    = document.getElementById('rankList');
-  var dragged = null;
+const ARCHETYPES = [
+  {
+    id:"speed", name:"The Speed Builder", tag:"High Urgency &middot; High Risk Tolerance",
+    desc:"You operate on momentum. Capital delays are existential threats &mdash; you&rsquo;d rather pay a higher rate and move than wait three weeks for a marginally better offer. Your instinct is to act first, optimize later. You need an advisor who matches your pace.",
+    insight:"Rank Group&rsquo;s advisors are equipped to handle fast-track mandates. We&rsquo;ve closed LAP facilities in under 18 days. Let&rsquo;s talk about your current project and move quickly.",
+    cta:"Book a fast-track call with Rank Group"
+  },
+  {
+    id:"relationship", name:"The Relationship Traditionalist", tag:"High Trust Need &middot; Network-Driven",
+    desc:"You&rsquo;ve built your business on relationships &mdash; and you expect the same from your advisors. Introductions matter. Referrals matter. You want someone who has already sat across a table from your lender before you do.",
+    insight:"Rank Group&rsquo;s senior partners carry decade-long relationships with credit heads across leading lenders. We don&rsquo;t introduce you to someone we don&rsquo;t personally know.",
+    cta:"Request an introduction-first meeting"
+  },
+  {
+    id:"expander", name:"The Aggressive Expander", tag:"Scale-Focused &middot; Network-Hungry",
+    desc:"Growth is your operating system. You need construction finance, inventory funding, and LAP running simultaneously &mdash; sometimes across cities. You&rsquo;ve outgrown single-deal advisors and need a firm that thinks at your scale.",
+    insight:"Rank Group works with multi-project developers to design 12-month debt calendars &mdash; one advisory relationship managing full portfolio visibility across facilities and lenders.",
+    cta:"Schedule a portfolio debt strategy session"
+  },
+  {
+    id:"planner", name:"The Risk-Controlled Planner", tag:"Process-Driven &middot; Conservative",
+    desc:"You think before you move. You want clean documentation, transparent structures, and no surprises at disbursement. You&rsquo;ve seen deals go wrong. A lower rate means nothing if the covenants are poorly structured.",
+    insight:"Rank Group provides a full term sheet comparison and a complete covenant walkthrough before you commit to anything. Transparency is our operating standard &mdash; not a selling point.",
+    cta:"Request our structured debt comparison guide"
+  },
+  {
+    id:"distrustful", name:"The Distrustful Borrower", tag:"Burned Before &middot; High Proof Required",
+    desc:"You&rsquo;ve been overpromised and underdelivered &mdash; and it cost you. You&rsquo;re open to a new advisory relationship, but you need proof before commitment. Credentials matter. References matter.",
+    insight:"Rank Group will connect you directly with existing developer clients who have profiles similar to yours &mdash; before you make any commitment to us.",
+    cta:"Request client reference introductions"
+  },
+  {
+    id:"strategic", name:"The Strategic Partner Seeker", tag:"Long-Term Thinker &middot; High Lifetime Value",
+    desc:"You&rsquo;re not looking for a vendor for this deal. You want a financing architecture partner who can see your portfolio three years ahead &mdash; proactive in insights, structured in thinking, and invested in your long-term growth.",
+    insight:"Rank Group&rsquo;s advisory practice is built around multi-year developer relationships. We&rsquo;d like to build your 3-year debt strategy with you &mdash; starting today.",
+    cta:"Request a complimentary debt strategy review"
+  }
+];
 
-  list.addEventListener('dragstart', function(e) {
-    dragged = e.target.closest('.rank-item');
-    if (!dragged) return;
-    dragged.classList.add('dragging');
-  });
-  list.addEventListener('dragend', function() {
-    if (dragged) dragged.classList.remove('dragging');
-    list.querySelectorAll('.rank-item').forEach(function(i) { i.classList.remove('drag-over'); });
-    updateRankBadges();
-  });
-  list.addEventListener('dragover', function(e) {
-    e.preventDefault();
-    var target = e.target.closest('.rank-item');
-    if (!target || target === dragged) return;
-    list.querySelectorAll('.rank-item').forEach(function(i) { i.classList.remove('drag-over'); });
-    target.classList.add('drag-over');
-    var rect = target.getBoundingClientRect();
-    var mid  = rect.top + rect.height / 2;
-    if (e.clientY < mid) {
-      list.insertBefore(dragged, target);
-    } else {
-      list.insertBefore(dragged, target.nextSibling);
+// ── Backend Recording ──────────────────────────────────────────────────────
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyn6LUXm3bK0qdnX30XHicHEXRScBFm6lO4qZOqU2J2Srur5tLOXI1NaV5xT2iyq365cA/exec";
+let hasSubmittedResponse = false;
+let contactData = { name: "", companyName: "", mobileNumber: "" };
+
+// ── State ──────────────────────────────────────────────────────────────────
+let qi=0, answers={}, scores={urgency:0,trust:0,cost:0,relationship:0,risk:0,control:0,network:0,structured:0};
+let rankOrder=[], dragSrc=null, sliderVal=50;
+
+// ── Boot ───────────────────────────────────────────────────────────────────
+function showContactScreen(){
+  document.getElementById("s-intro").classList.remove("active");
+  document.getElementById("s-contact").classList.add("active");
+  document.getElementById("s-contact").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function readContactDetails(){
+  contactData = {
+    name: (document.getElementById("lead-name")?.value || "").trim(),
+    companyName: (document.getElementById("lead-company")?.value || "").trim(),
+    mobileNumber: (document.getElementById("lead-mobile")?.value || "").trim()
+  };
+}
+
+function saveContactAndStart(){
+  readContactDetails();
+  startQ();
+}
+
+function skipContactAndStart(){
+  contactData = { name: "", companyName: "", mobileNumber: "" };
+  startQ();
+}
+
+function startQ(){
+  document.getElementById("s-intro").classList.remove("active");
+  document.getElementById("s-contact").classList.remove("active");
+  document.getElementById("s-quiz").classList.add("active");
+  renderQ();
+}
+
+function nextQ(){
+  if(qi<QS.length-1){qi++;renderQ();document.getElementById("q-body").scrollIntoView({behavior:"smooth",block:"start"});}
+  else showResult();
+}
+function prevQ(){if(qi>0){qi--;renderQ();}}
+
+// ── Dots ───────────────────────────────────────────────────────────────────
+function renderDots(){
+  const w=document.getElementById("step-dots"); w.innerHTML="";
+  QS.forEach((_,i)=>{const d=document.createElement("div");d.className="dot"+(i<qi?" done":i===qi?" active":"");w.appendChild(d);});
+}
+
+// ── Render ─────────────────────────────────────────────────────────────────
+function renderQ(){
+  const q=QS[qi];
+  const nb=document.getElementById("btn-next");
+  const bb=document.getElementById("btn-back");
+  document.getElementById("step-label").textContent=`${qi+1} / ${QS.length}`;
+  document.getElementById("progress-fill").style.width=`${((qi+1)/QS.length)*100}%`;
+  renderDots();
+  nb.disabled=true;
+  nb.className="btn-next"+(qi===QS.length-1?" finish":"");
+  nb.innerHTML=qi===QS.length-1?`See my result ${svg("sparkle")}`:`Next ${svg("arrow_r")}`;
+  bb.style.visibility=qi===0?"hidden":"visible";
+  bb.innerHTML=`${svg("arrow_l")} Back`;
+
+  let h=`<div class="q-eyebrow">${q.eyebrow}</div><div class="q-text">${q.text}</div>`;
+  if(q.sub) h+=`<p class="q-sub">${q.sub}</p>`;
+
+  const sel=answers[q.id];
+
+  if(q.type==="fc2"||q.type==="fc4"){
+    h+=`<div class="fc-grid">`;
+    q.opts.forEach((o,i)=>{
+      const s=sel===o.val?"sel":"";
+      h+=`<div class="fc-card ${s}" onclick="pickFC(${i})">
+            <div class="fc-ico-wrap">${svg(o.icoKey||"bolt")}</div>
+            <div class="fc-title">${o.title}</div>
+            <div class="fc-desc">${o.desc}</div>
+          </div>`;
+    });
+    h+=`</div>`;
+  }
+  else if(q.type==="mcq"){
+    h+=`<div class="opt-stack">`;
+    q.opts.forEach((o,i)=>{
+      const s=sel===o.val?"sel":"";
+      h+=`<div class="opt-card ${s}" onclick="pickMCQ(${i})">
+            <span class="opt-ico-wrap">${svg(o.icoKey||"bolt")}</span>
+            <div><div class="opt-main">${o.main}</div><div class="opt-hint">${o.hint}</div></div>
+          </div>`;
+    });
+    h+=`</div>`;
+  }
+  else if(q.type==="mcq-other"){
+    h+=`<div class="opt-stack">`;
+    q.opts.forEach((o,i)=>{
+      const s=sel===o.val?"sel":"";
+      if(o.isOther){
+        const openCls=sel==="other"?"open":"";
+        const savedTxt=answers.other_text||"";
+        h+=`<div class="opt-card ${s}" id="other-card" onclick="pickOther(${i})">
+              <span class="opt-ico-wrap">${svg("pencil")}</span>
+              <div style="flex:1">
+                <div class="opt-main">${o.main}</div>
+                <div class="other-expand ${openCls}" id="other-expand">
+                  <input class="other-input" id="other-input" type="text"
+                    placeholder="Describe your biggest frustration briefly&hellip;"
+                    maxlength="140" value="${savedTxt}"
+                    oninput="onOtherType(this.value)" />
+                </div>
+              </div>
+            </div>`;
+      } else {
+        h+=`<div class="opt-card ${s}" onclick="pickMCQ(${i})">
+              <span class="opt-ico-wrap">${svg(o.icoKey||"bolt")}</span>
+              <div><div class="opt-main">${o.main}</div><div class="opt-hint">${o.hint}</div></div>
+            </div>`;
+      }
+    });
+    h+=`</div>`;
+  }
+  else if(q.type==="scenario"){
+    h+=`<div class="scn-stack">`;
+    q.opts.forEach((o,i)=>{
+      const s=sel===o.val?"sel":"";
+      h+=`<div class="scn-card ${s}" onclick="pickScn(${i})">
+            <div class="scn-dot"></div>
+            <div><div class="scn-h">${o.h}</div><div class="scn-b">${o.b}</div></div>
+          </div>`;
+    });
+    h+=`</div>`;
+  }
+  else if(q.type==="ranking"){
+    if(!rankOrder.length||answers[q.id]===undefined) rankOrder=q.items.map((_,i)=>i);
+    h+=`<div class="rank-list" id="rk-list">`;
+    rankOrder.forEach((idx,pos)=>{
+      h+=`<div class="rank-item placed" draggable="true" data-pos="${pos}">
+            <div class="rk-num">${pos+1}</div>
+            <div class="rk-lbl">${q.items[idx].lbl}</div>
+            <span class="rk-handle">${svg("grip")}</span>
+          </div>`;
+    });
+    h+=`</div><p class="drag-note">${svg("move")} Drag items to reorder your priorities</p>`;
+    answers[q.id]=rankOrder.map(i=>q.items[i].val);
+    nb.disabled=false;
+  }
+  else if(q.type==="slider"){
+    const sv=answers[q.id]!==undefined?answers[q.id]:50;
+    sliderVal=sv;
+    const lbls=q.sliderLabels||["Very low","Low","Medium","High","Very high"];
+    const li=Math.min(4,Math.round(sv/25));
+    h+=`<div>
+          <div class="slider-context">${q.context}</div>
+          <div class="sl-ends"><span>${q.leftLabel}</span><span>${q.rightLabel}</span></div>
+          <input type="range" min="0" max="100" step="1" value="${sv}" oninput="updSlider(this.value)" />
+          <div class="sl-readout">
+            <div class="sl-big" id="sv-big">${lbls[li]}</div>
+            <div class="sl-mini" id="sv-mini">${sv}% sensitivity</div>
+          </div>
+        </div>`;
+    nb.disabled=false;
+  }
+
+  document.getElementById("q-body").innerHTML=h;
+
+  if(sel!==undefined&&!["ranking","slider"].includes(q.type)) nb.disabled=false;
+  if(q.type==="mcq-other"&&sel==="other"){
+    nb.disabled=!(answers.other_text&&answers.other_text.trim().length>2);
+    setTimeout(()=>document.getElementById("other-input")?.focus(),60);
+  }
+  if(q.type==="ranking") initDrag();
+}
+
+// ── Pickers ────────────────────────────────────────────────────────────────
+function applyScore(w){if(!w)return;Object.entries(w).forEach(([k,v])=>{if(scores[k]!==undefined)scores[k]+=v;});}
+
+function blankScores(){
+  return {urgency:0,trust:0,cost:0,relationship:0,risk:0,control:0,network:0,structured:0};
+}
+
+function calculateScoresFromAnswers(){
+  const cleanScores = blankScores();
+
+  QS.forEach(q=>{
+    const answer = answers[q.id];
+
+    if(answer === undefined || answer === null) return;
+
+    if(q.type === "slider"){
+      cleanScores.cost = Math.max(cleanScores.cost, (Number(answer)-50)/15);
+      return;
     }
+
+    if(q.type === "ranking"){
+      return;
+    }
+
+    const weights = q.score?.[answer];
+    if(!weights) return;
+
+    Object.entries(weights).forEach(([key,value])=>{
+      if(cleanScores[key] !== undefined){
+        cleanScores[key] += value;
+      }
+    });
   });
 
-  function updateRankBadges() {
-    list.querySelectorAll('.rank-item').forEach(function(item, i) {
-      item.querySelector('.rank-num-badge').textContent = i + 1;
+  return cleanScores;
+}
+
+function pickFC(i){
+  const q=QS[qi];
+  document.querySelectorAll(".fc-card").forEach(c=>c.classList.remove("sel"));
+  document.querySelectorAll(".fc-card")[i].classList.add("sel");
+  answers[q.id]=q.opts[i].val;
+  applyScore(q.score?.[answers[q.id]]);
+  document.getElementById("btn-next").disabled=false;
+}
+function pickMCQ(i){
+  const q=QS[qi];
+  const exp=document.getElementById("other-expand");
+  if(exp) exp.classList.remove("open");
+  document.querySelectorAll(".opt-card").forEach(c=>c.classList.remove("sel"));
+  document.querySelectorAll(".opt-card")[i].classList.add("sel");
+  answers[q.id]=q.opts[i].val;
+  applyScore(q.score?.[answers[q.id]]);
+  document.getElementById("btn-next").disabled=false;
+}
+function pickScn(i){
+  const q=QS[qi];
+  document.querySelectorAll(".scn-card").forEach(c=>c.classList.remove("sel"));
+  document.querySelectorAll(".scn-card")[i].classList.add("sel");
+  answers[q.id]=q.opts[i].val;
+  applyScore(q.score?.[answers[q.id]]);
+  document.getElementById("btn-next").disabled=false;
+}
+function pickOther(i){
+  const q=QS[qi];
+  document.querySelectorAll(".opt-card").forEach(c=>c.classList.remove("sel"));
+  document.getElementById("other-card").classList.add("sel");
+  document.getElementById("other-expand").classList.add("open");
+  answers[q.id]="other";
+  document.getElementById("btn-next").disabled=true;
+  setTimeout(()=>document.getElementById("other-input")?.focus(),60);
+}
+function onOtherType(v){
+  answers.other_text=v;
+  document.getElementById("btn-next").disabled=v.trim().length<3;
+}
+function updSlider(v){
+  sliderVal=parseInt(v);
+  answers[QS[qi].id]=sliderVal;
+  const q=QS[qi];
+  const lbls=q.sliderLabels||["Very low","Low","Medium","High","Very high"];
+  document.getElementById("sv-big").textContent=lbls[Math.min(4,Math.round(sliderVal/25))];
+  document.getElementById("sv-mini").textContent=`${sliderVal}% sensitivity`;
+  scores.cost=Math.max(scores.cost??-99,(sliderVal-50)/15);
+}
+
+// ── Drag & Drop ────────────────────────────────────────────────────────────
+function initDrag(){
+  const list=document.getElementById("rk-list");if(!list)return;
+  list.querySelectorAll(".rank-item").forEach((item,pos)=>{
+    item.addEventListener("dragstart",()=>{dragSrc=pos;item.classList.add("dragging");});
+    item.addEventListener("dragend",()=>item.classList.remove("dragging"));
+    item.addEventListener("dragover",e=>{e.preventDefault();item.classList.add("over");});
+    item.addEventListener("dragleave",()=>item.classList.remove("over"));
+    item.addEventListener("drop",e=>{
+      e.preventDefault();item.classList.remove("over");
+      if(dragSrc===null||dragSrc===pos)return;
+      [rankOrder[dragSrc],rankOrder[pos]]=[rankOrder[pos],rankOrder[dragSrc]];
+      dragSrc=null;
+      answers[QS[qi].id]=rankOrder.map(i=>QS[qi].items[i].val);
+      renderQ();
     });
-  }
-})();
+  });
+}
 
-// ── FORM SUBMISSION ───────────────────────────────────────────
-document.getElementById('surveyForm').addEventListener('submit', function(e) {
-  e.preventDefault();
+// ── Archetype ──────────────────────────────────────────────────────────────
+function getArchetype(){
+  const s=scores;
+  if(s.trust<0)                       return ARCHETYPES[4];
+  if(s.urgency>=5)                    return ARCHETYPES[0];
+  if(s.relationship>=6)               return ARCHETYPES[1];
+  if(s.network>=4&&s.risk>=3)         return ARCHETYPES[2];
+  if(s.control>=5&&s.urgency<2)       return ARCHETYPES[3];
+  if(s.structured>=4||s.trust>=5)     return ARCHETYPES[5];
+  const top=Object.entries(s).sort((a,b)=>b[1]-a[1])[0][0];
+  const MAP={urgency:0,relationship:1,network:2,control:3,structured:5,trust:5};
+  return ARCHETYPES[MAP[top]??0];
+}
 
-  // Collect radio/checkbox values
-  function radio(name) {
-    var el = document.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : '';
-  }
-  function checks(name) {
-    return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(el) { return el.value; });
-  }
+// ── Response Recording ─────────────────────────────────────────────────────
+function recordQuizResponse(arch){
+  if(hasSubmittedResponse) return;
+  hasSubmittedResponse = true;
 
-  // Advisor ranking order
-  var rankItems = document.querySelectorAll('#rankList .rank-item');
-  var advisorRanking = Array.from(rankItems).map(function(item) { return item.dataset.value; });
-
-  // Validation — check required text inputs
-  var contactName  = document.getElementById('contactName').value.trim();
-  var groupName    = document.getElementById('groupName').value.trim();
-  if (!contactName || !groupName) {
-    alert('Please enter your name and developer / group name before submitting.');
-    return;
-  }
-
-  // Validation — check required radios
-  var required = ['businessType','annualGDV','borrowingApproach','onboardingStage','loanTenure','lenderPriority','decisionMaker','approvalTimeline','projectsPipeline','advisorLikelihood'];
-  var missing  = required.filter(function(name) { return !radio(name); });
-  if (missing.length) {
-    alert('Please answer all required questions before submitting.');
-    return;
-  }
-
-  var payload = {
-    contactName:       contactName,
-    groupName:         groupName,
-    contactNumber:     document.getElementById('contactNumber').value.trim(),
-    businessType:      radio('businessType'),
-    annualGDV:         radio('annualGDV'),
-    debtInstruments:   checks('debtInstruments'),
-    borrowingApproach: radio('borrowingApproach'),
-    challenges:        checks('challenges'),
-    onboardingStage:   radio('onboardingStage'),
-    loanTenure:        radio('loanTenure'),
-    lenderPriority:    radio('lenderPriority'),
-    advisorRanking:    advisorRanking,
-    decisionMaker:     radio('decisionMaker'),
-    approvalTimeline:  radio('approvalTimeline'),
-    projectsPipeline:  radio('projectsPipeline'),
-    advisorLikelihood: radio('advisorLikelihood'),
-    openFeedback:      document.getElementById('openFeedback').value.trim()
+  const payload = {
+    submittedAt: new Date().toISOString(),
+    contact: contactData,
+    answers: answers,
+    scores: scores,
+    archetype: {
+      id: arch.id || "",
+      name: arch.name || "",
+      tag: arch.tag || "",
+      desc: arch.desc || "",
+      insight: arch.insight || "",
+      cta: arch.cta || ""
+    }
   };
 
-  var btn  = document.getElementById('submitBtn');
-  var txt  = document.getElementById('submitText');
-  var err  = document.getElementById('errorNote');
-  btn.disabled = true;
-  txt.textContent = 'Submitting…';
-  err.style.display = 'none';
-
-  fetch(APPS_SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
+  fetch(WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
     body: JSON.stringify(payload)
-  })
-  .then(function() {
-    document.getElementById('surveyForm').style.display = 'none';
-    document.getElementById('successCard').style.display = 'block';
-    document.querySelector('.hero-card').style.display = 'none';
-    document.querySelectorAll('.section-label').forEach(function(el) { el.style.display = 'none'; });
-  })
-  .catch(function() {
-    btn.disabled = false;
-    txt.textContent = 'Submit response';
-    err.style.display = 'block';
+  }).catch(err=>{
+    console.error("Quiz response recording failed:", err);
   });
-});
+}
+
+// ── Result ─────────────────────────────────────────────────────────────────
+function showResult(){
+  scores = calculateScoresFromAnswers();
+
+  document.getElementById("s-quiz").classList.remove("active");
+  const rs=document.getElementById("s-result");
+  rs.classList.add("active");
+  const arch=getArchetype();
+  recordQuizResponse(arch);
+  document.getElementById("result-inner").innerHTML=`
+    <div class="result-band"></div>
+    <div class="result-eyebrow">${svg("radar")} Your Financing Profile</div>
+    <div class="result-name">${arch.name}</div>
+    <div class="result-tag">${arch.tag}</div>
+    <p class="result-desc">${arch.desc}</p>
+    <div class="insight-box">
+      <div class="insight-eyebrow">${svg("bulb")} Rank Group&rsquo;s read on you</div>
+      <p class="insight-text">${arch.insight}</p>
+    </div>
+    <div class="cta-block">
+      <div class="cta-headline">Let&rsquo;s have a different kind of conversation.</div>
+      <p class="cta-sub">Our advisors are familiar with your profile. Reach out directly &mdash; and expect a conversation that starts where most firms never get.</p>
+      <div class="cta-contacts">
+        <a class="contact-item" href="tel:+919137789101">
+          ${svg("phone")} +91 91377 89101
+        </a>
+        <a class="contact-item" href="mailto:info@rankgroup.in">
+          ${svg("mail")} info@rankgroup.in
+        </a>
+      </div>
+      <a class="btn-website" href="https://rankgroup.in" target="_blank" rel="noopener">
+        ${svg("world")} Visit rankgroup.in
+      </a>
+    </div>
+    <button class="reset-link" onclick="resetAll()">Retake the quiz</button>`;
+  rs.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+// ── Reset ──────────────────────────────────────────────────────────────────
+function resetAll(){
+  qi=0;answers={};scores={urgency:0,trust:0,cost:0,relationship:0,risk:0,control:0,network:0,structured:0};
+  rankOrder=[];sliderVal=50;contactData={ name: "", companyName: "", mobileNumber: "" };hasSubmittedResponse=false;hasSubmittedResponse=false;
+  document.getElementById("s-result").classList.remove("active");
+  document.getElementById("s-contact").classList.remove("active");
+  document.getElementById("s-quiz").classList.add("active");
+  renderQ();
+  document.getElementById("s-quiz").scrollIntoView({behavior:"smooth",block:"start"});
+}
 </script>
 </body>
 </html>
